@@ -116,18 +116,22 @@ P=View(robot,*VIEWS["plan"],350,740,sc)
 I=View(robot,*iso_dir((1.5,-1.0,0.95)),880,665,sc*1.05,hidden=False)
 body=F.svg()+S.svg()+P.svg()+I.svg()
 body+=qlabel(30,40,"Vista frontale")+qlabel(720,40,"Vista laterale (da sinistra)")+qlabel(30,515,"Pianta")+qlabel(720,515,"Assonometria isometrica")
-body+=dim(S,(0,-40,0),(78.5,-40,0),40,"≈79")
-body+=dim(F,(0,-45,0),(0,45,0),40,"90 con cuscinetti")
-body+=dim(S,(78.5,-40,0),(78.5,-40,40),30,"40",horizontal=False)
-body+=dim(P,(0,-25,0),(0,25,0),-45,"drum 50")
+cx,cy=S.p((DX,0,DZ)); body+=f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{18.5*sc:.1f}" fill="none" stroke="#444" stroke-width="0.6" stroke-dasharray="10,3,2,3"/>'
+body+=dim(S,(0,-40,0),(78.5,-40,0),40,"78,5 (inviluppo punte)")
+body+=dim(S,(78.5,-40,0),(78.5,-40,40),45,"40",horizontal=False)
+body+=dim(F,(0,-40,0),(0,40,0),40,"80")
+body+=dim(F,(0,40,0),(0,40,40),40,"40",horizontal=False)
+body+=dim(P,(0,-40,0),(0,40,0),-45,"80")
+body+=dim(P,(0,-40,0),(78.5,-40,0),-45,"78,5",horizontal=False)
+body+=dim(P,(74,-25,0),(74,25,0),30,"drum 50")
 body+=label(I,(40,-40,25),1,-70,110)
 body+=label(I,(20,0,36.5),2,-70,-60)
 body+=label(I,(60,-5,34),3,30,-90)
 body+=label(I,(60+1.5,20,20+18),4,90,-30)
 body+=label(I,(24,-33,40),5,-90,-40)
-body+=label(I,(SKX,-45,5.5),13,-40,90)
-legend1=[(1,"Telaio PA12 MJF: corpo corto + 2 bracci sottili"),(2,"Coperchio, finestre per le ruote"),(3,"Drum in titanio Ø28 x 50, motore interno"),(4,"Placche Hardox/AR500: 2 laterali + 1 doppia centrale"),(5,"Ruote Ø40 interne, sporgono sopra e sotto"),(13,"Cuscinetti d'appoggio 685 ceramici (x4)")]
-open('../sketches/tav1.svg','w').write(sheet("Antweight drum — bozzetto v4","Assieme. Misure in mm, quote indicative. Proiezione europea.",body,legend1,"Tav. 1/3"))
+body+=label(I,(SKX,-33.5,5.5),13,-40,90)
+legend1=[(1,"Telaio PA12 MJF: corpo corto + 2 bracci a T"),(2,"Coperchio, finestre per le ruote"),(3,"Drum in titanio Ø28 x 50, motore interno"),(4,"Placche Hardox/AR500: 2 laterali + 1 doppia centrale"),(5,"Ruote Ø40 interne, sporgono sopra e sotto"),(13,"Cuscinetti 685 ceramici sulla T dei bracci (x4)")]
+open('../sketches/tav1.svg','w').write(sheet("Antweight drum — bozzetto v5","Ingombro 78,5 x 80 x 40 mm (dima 150 x 150). Proiezione europea.",body,legend1,"Tav. 1/3"))
 
 # TAV 2
 sc2=5.2
@@ -135,10 +139,10 @@ I2=View(robot_open,*iso_dir((1.2,-1.0,1.9)),600,470,sc2*1.25,hidden=False)
 body=I2.svg()+qlabel(30,40,"Assonometria isometrica, coperchio rimosso")
 L=[((20,-40,10),1,-110,110),((60,-8,34),3,150,30),((24,-33,40),5,-130,-40),
    ((24,-20,25),6,-150,40),((9,5,27),9,-120,-120),((32.5,6,32),10,60,-200),((35.7,-6,30),11,200,-40),((8,-14,35),12,-160,-60),
-   ((SKX,-45,34.5),13,-90,120)]
+   ((SKX,-33.5,34.5),13,-90,120)]
 for P3,n,dx,dy in L: body+=label(I2,P3,n,dx,dy)
-legend2=[(1,"Telaio"),(3,"Gruppo drum (tav. 3)"),(5,"Ruota Ø40 TPU, dentro il fianco"),(6,"Motoriduttore N20 (x2)"),(9,"LiPo 3S verticale, dietro i motori"),(10,"Ricevitore + ESC trazione, verticale davanti ai motori"),(11,"ESC arma (AM32), verticale"),(12,"Interruttore / safety link + LED"),(13,"Cuscinetti d'appoggio 685 ceramici (x4)")]
-open('../sketches/tav2.svg','w').write(sheet("Antweight drum — bozzetto v4","Disposizione interna. Coperchio rimosso.",body,legend2,"Tav. 2/3",quad=False))
+legend2=[(1,"Telaio"),(3,"Gruppo drum (tav. 3)"),(5,"Ruota Ø40 TPU, dentro il fianco"),(6,"Motoriduttore N20 (x2)"),(9,"LiPo 3S verticale, dietro i motori"),(10,"Ricevitore + ESC trazione, verticale davanti ai motori"),(11,"ESC arma (AM32), verticale"),(12,"Interruttore / safety link + LED"),(13,"Cuscinetti 685 ceramici sulla T dei bracci (x4)")]
+open('../sketches/tav2.svg','w').write(sheet("Antweight drum — bozzetto v5","Disposizione interna. Coperchio rimosso.",body,legend2,"Tav. 2/3",quad=False))
 
 # TAV 3
 sc3=6.0
@@ -161,5 +165,5 @@ body+=dim(F3,(0,-9,0),(0,9,0),150,"18 = 9 + 9")
 ls=[((0,-5,14),3,-130,10),((-1.5,-19.5,12+18.5),4,-60,-40),((-14-2,19.5,12+14.6),16,-120,-10),((0,-34-14,11.5),7,-80,60),((0,14+25,5.5),14,60,-40),((0,24+30,2.5),15,60,20)]
 for P3a,n,dx,dy in ls: body+=label(I3,P3a,n,dx,dy)
 legend3=[(3,"Guscio drum titanio Gr.5, CNC, parete 1,6"),(4,"Placche Hardox/AR500 3 mm: 2 x 9 a 0°, 1 x 18 a 180°"),(7,"Motore 1806: statore al braccio, campana avvitata al drum"),(14,"Cuscinetto 685 nel fondo del drum"),(15,"Perno fisso sul braccio destro"),(16,"Viti M2.5 svasate nella spalla")]
-open('../sketches/tav3.svg','w').write(sheet("Antweight drum v4 — gruppo arma","Placche simmetriche: bilanciamento statico e dinamico. Nessuna cinghia.",body,legend3,"Tav. 3/3"))
+open('../sketches/tav3.svg','w').write(sheet("Antweight drum v5 — gruppo arma","Placche simmetriche: bilanciamento statico e dinamico. Nessuna cinghia.",body,legend3,"Tav. 3/3"))
 print("ok")
