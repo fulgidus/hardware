@@ -7,3 +7,7 @@
 temp-freerouting.dsn
 
 kit.yml
+__pycache__/
+antweight/cad/v8/out/
+.venv/
+!antweight/uv.lock
