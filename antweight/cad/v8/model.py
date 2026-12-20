@@ -70,7 +70,7 @@ def geom(p):
     g.XR = p.corpo_l
     g.R_TIP = p.r_punte; g.DZ = g.AZ
     g.DX = g.XR + 5.0 + g.R_TIP
-    g.SKX = g.DX; g.SKR = 3.0
+    g.SKX = g.DX; g.SKR = 4.0; g.SKW = 3.0   # pattini: cuscinetti MR83ZZ 3x8x3
     g.PT = p.crociera_t; g.YS = p.crociera_y
     g.Y_OUT = g.YS + max(g.PT, p.dente_a)/2              # facce esterne di crociere/denti
     g.ARM_IN = round(g.Y_OUT + 3.0, 1)                    # 3 mm per la testa della vite del dente
@@ -102,7 +102,7 @@ def spider(p, g, ang, yc):
         s = s.union(rot(lobe().extrude(-PT), a)).union(rot(cq.Workplane("XZ").center(SPACER_R, 0).circle(2.75).extrude(-PT), a))
     s = s.cut(cq.Workplane("XZ").circle(5.0).extrude(-PT))                                   # sede MR106ZZ Ø10
     holes = [(SPACER_R*math.cos(math.radians(a)), SPACER_R*math.sin(math.radians(a))) for a in (0, 90, 180, 270)]
-    s = s.cut(cq.Workplane("XZ").pushPoints(holes).circle(1.1).extrude(-PT))                 # 4 fori distanziali (ne usa 2)
+    s = s.cut(cq.Workplane("XZ").pushPoints(holes).circle(1.1).extrude(-PT))                 # 4 fori distanziali
     s = s.cut(cq.Workplane("XZ").pushPoints([(7.0, 0), (-7.0, 0)]).circle(1.3).extrude(-PT))   # fori perni trascinatore
     s = s.cut(cq.Workplane("XZ").pushPoints([(g.US+1.25, 0), (-(g.US+1.25), 0)]).circle(0.8).extrude(-PT))  # filetto M2 vite dente
     return rot(s, ang).translate((0, yc-PT/2, 0))
@@ -123,13 +123,15 @@ def tooth_screw(p, g, a, yc):
     return rot(s.union(h), a)
 
 def spacers(p, g):
+    """4 distanziali Al filettati M2 femmina-femmina (uno per razza) + 8 viti M2x6 Ti corte, avvitate da fuori."""
     out = []; scr = []
-    yi = g.YS - g.PT/2
-    for a in (90, 270):
+    yi = g.YS - g.PT/2; yo = g.YS + g.PT/2
+    for a in (0, 90, 180, 270):      # collegano tutte le razze delle due crociere
         x, z = SPACER_R*math.cos(math.radians(a)), -SPACER_R*math.sin(math.radians(a))
-        out.append(cyl_y(x, z, 2.0, -yi, yi).cut(cyl_y(x, z, 1.1, -yi-1, yi+1)))
-        yo = g.YS + g.PT/2
-        scr.append(cyl_y(x, z, 1.0, -yo, yo).union(cyl_y(x, z, 1.9, yo, yo+1.3)).union(cyl_y(x, z, 1.9, -yo-1.3, -yo)))
+        out.append(cyl_y(x, z, p.distanz_d/2, -yi, yi).cut(cyl_y(x, z, 0.8, -yi-1, yi+1)))   # foro da filettare M2
+        for sg in (1, -1):
+            sc = cyl_y(x, z, 1.0, yo-6, yo).union(cyl_y(x, z, 1.9, yo, yo+1.3))
+            scr.append(sc if sg > 0 else sc.mirror("XZ"))
     return out, scr
 
 def bearing(ri, ro, y0, y1):
@@ -199,7 +201,8 @@ def rail(p, g, s=1):
     arm = arm.cut(prof_y(pk, y0-1, ym-wb/2-0.15)).cut(prof_y(pk, ym+wb/2+0.15, y1+1))
     boss = cyl_y(g.DX, g.DZ, 8.5, y0, y1)
     top = 2*g.AZ - g.SKR
-    bar = box(g.SKX-3, g.SKX+3, y0, y1, g.SKR, top).union(cyl_y(g.SKX, g.SKR, 3.0, y0, y1)).union(cyl_y(g.SKX, top, 3.0, y0, y1))
+    # estremità della traversa: occhiello r2,5 attorno al perno M3 -> il cuscinetto (r4) sporge 1,5 mm sotto e 1 mm davanti
+    bar = box(g.SKX-3, g.SKX+3, y0, y1, g.SKR, top).union(cyl_y(g.SKX, g.SKR, 2.5, y0, y1)).union(cyl_y(g.SKX, top, 2.5, y0, y1))
     bar = bar.cut(box(g.SKX-1.5, g.SKX+1.5, y0-1, y1+1, g.SKR+7, g.DZ-9)).cut(box(g.SKX-1.5, g.SKX+1.5, y0-1, y1+1, g.DZ+9, top-7))
     r = r.union(arm).union(boss).union(bar)
     r = r.cut(cyl_y(g.DX, g.DZ, 3.05, 0, 60)).cut(cyl_y(g.SKX, g.SKR, 1.5, 0, 60)).cut(cyl_y(g.SKX, top, 1.5, 0, 60))
@@ -289,21 +292,22 @@ def skids(g):
     out = []
     for s in (1, -1):
         for z in (g.SKR, 2*g.AZ-g.SKR):
-            out.append(mirror(ring(1.5, 3.0, g.RAIL1+0.2, g.RAIL1+2.7).translate((g.SKX, 0, z)), s))
+            out.extend(mirror(b.translate((g.SKX, 0, z)), s) for b in bearing(1.5, g.SKR, g.RAIL1+0.3, g.RAIL1+0.3+g.SKW))
     return out
 
 def panel_screws(p, g):
+    # viti M2 a testa bombata ISO 7380 (testa Ø3,5 x 1,1)
     out = []
     for x, y in PANEL_PTS(g):
         out.append(cq.Workplane("XY").center(x, y).circle(1.0).extrude(5).translate((0, 0, g.Z1-4)).union(
-            cq.Workplane("XY").center(x, y).circle(1.9).extrude(1.6).translate((0, 0, g.Z1+p.pannello_t))))
+            cq.Workplane("XY").center(x, y).circle(1.75).extrude(1.1).translate((0, 0, g.Z1+p.pannello_t))))
         out.append(cq.Workplane("XY").center(x, y).circle(1.0).extrude(5).translate((0, 0, g.Z0-1)).union(
-            cq.Workplane("XY").center(x, y).circle(1.9).extrude(1.6).translate((0, 0, g.Z0-p.pannello_t-1.6))))
+            cq.Workplane("XY").center(x, y).circle(1.75).extrude(1.1).translate((0, 0, g.Z0-p.pannello_t-1.1))))
     for s in (1, -1):
         for x in (1.5, g.XP+1.5):
             for z in (g.Z0+2, g.Z1-2):
                 tt = p.prot_die_t if x < 30 else p.prot_dav_t
-                out.append(mirror(cyl_y(x, z, 1.0, g.GY0-4, g.GY0+tt).union(cyl_y(x, z, 1.9, g.GY0+tt, g.GY0+tt+1.6)), s))
+                out.append(mirror(cyl_y(x, z, 1.0, g.GY0-4, g.GY0+tt).union(cyl_y(x, z, 1.75, g.GY0+tt, g.GY0+tt+1.1)), s))
     return out
 
 # ================= ASSIEME =================
@@ -317,4 +321,4 @@ def build(p):
     return g, d, r
 
 CHASSIS_MAT = {"frame": "PA12", "top": "PA12", "bottom": "PA12", "roof": "PA12", "guards": "PA12", "hubs": "PA12",
-               "tyres": "TPU", "skids": "St", "pscrews": "Ti"}
+               "tyres": "TPU", "pscrews": "Ti"}

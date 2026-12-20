@@ -29,7 +29,8 @@ SCHEMA = [
   ("crociera_t", "Spessore crociere (lastra)", 3.0, 2, 5, 0.5, "mm"),
   ("crociera_y", "Distanza delle crociere dal centro", 17.0, 12, 22, 0.5, "mm"),
   ("crociera_mat", "Materiale crociere (Ti, Al)", "Ti", None, None, None, ""),
-  ("braccio_w", "Larghezza razze crociera alla base", 7.0, 4, 10, 0.5, "mm"),
+  ("distanz_d", "Diametro dei 4 distanziali", 3.4, 3.0, 5.0, 0.1, "mm"),
+  ("braccio_w", "Larghezza razze crociera alla base", 5.5, 4, 10, 0.5, "mm"),
   ("dente_w", "Dente: larghezza tangenziale", 7.0, 5, 10, 0.5, "mm"),
   ("dente_a", "Dente: larghezza assiale", 5.0, 3, 8, 0.5, "mm"),
   ("dente_h", "Dente: altezza radiale", 9.0, 6, 12, 0.5, "mm"),
@@ -50,6 +51,7 @@ SCHEMA = [
   ("sw_g", "Interruttore + LED", 2.0, 0.5, 5, 0.5, "g"),
   ("fili_g", "Fili, connettori, viteria del drum", 4.5, 1, 10, 0.5, "g"),
   ("cusc_g", "2 cuscinetti MR106ZZ", 1.4, 0.5, 4, 0.1, "g"),
+  ("pattini_g", "4 cuscinetti MR83ZZ dei pattini (0,67 g l'uno, LILY)", 2.68, 0.5, 6, 0.01, "g"),
  ]),
  ("Regolamento", [
   ("limite_g", "Limite di peso (con tolleranza)", 149.5, 100, 225, 0.5, "g"),

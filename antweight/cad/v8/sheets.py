@@ -68,7 +68,7 @@ def main(OUT):
     leg1 = [(1, "Telaio a nervature, nylon PA12 MJF: longheroni + bracci a T"), (2, "Pannello superiore (sostituibile)"),
             (3, f"Drum a crociere in {'titanio' if p.crociera_mat == 'Ti' else 'alluminio'}, Ø{2*g.R_TIP:.0f} alle punte"),
             (4, "4 denti Hardox reversibili in coda di rondine"), (5, f"Ruote Ø{p.ruota_d:.0f}: mozzo nylon + pneumatico TPU"),
-            (13, "Pattini MR63ZZ sotto l'asse del drum (x4)"), (24, "Paraurti a tetto: sul dorso non sta in equilibrio"),
+            (13, "Pattini MR83ZZ sotto l'asse del drum (x4)"), (24, "Paraurti a tetto: sul dorso non sta in equilibrio"),
             ("▲", "Appoggi: 2 ruote + 2 pattini, anche da capovolto")]
     open(f'{OUT}/tav1.svg', 'w').write(sheet("Antweight drum — v8", f"Ingombro {LEN:.0f} x {2*CW:.0f} x {H:.0f} mm, {fmt(res['tot'])} g. Proiezione europea.", body, leg1, "Tav. 1/5"))
 
@@ -83,7 +83,7 @@ def main(OUT):
     leg2 = [(1, "Telaio: longheroni a doppia T + 3 nervature trasversali"), (3, "Gruppo drum (tav. 3)"), (5, "Ruota dietro la protezione laterale"),
             (6, "Motoriduttore N20 12 V nella culla del longherone (x2)"), (9, "Batteria LiPo 4S 180 mAh, in piedi"),
             (10, "Ricevitore con regolatori trazione (Malenki-HV)"), (11, "Regolatore arma AM32 bidirezionale"),
-            (12, "Interruttore / safety link + LED"), (13, "Pattini MR63ZZ (x4)"), (24, "Paraurti a tetto")]
+            (12, "Interruttore / safety link + LED"), (13, "Pattini MR83ZZ (x4)"), (24, "Paraurti a tetto")]
     open(f'{OUT}/tav2.svg', 'w').write(sheet("Antweight drum v8 — interno", "Pannello superiore rimosso.", body, leg2, "Tav. 2/5", quad=False))
 
     # ---------- TAV 3: drum ----------
@@ -124,7 +124,7 @@ def main(OUT):
     body += overlay(I3, d["wires"].val())
     leg3 = [(4, f"Denti Hardox {p.dente_w:.0f}x{p.dente_a:.0f}, {fmt(res['m_dente'],2)} g, due facce d'attacco"),
             (15, f"Crociere piane da lastra {fmt(p.crociera_t)} mm ({'titanio' if p.crociera_mat == 'Ti' else 'Al 7075'}), uguali"),
-            (16, "2 distanziali Al + viti M2 passanti, da fuori"), (17, "Coda di rondine + vite M2 assiale del dente"),
+            (16, "4 distanziali Al Ø3,4 filettati + 8 viti M2x6, da fuori"), (17, "Coda di rondine + vite M2 assiale del dente"),
             (18, "Cuscinetto MR106ZZ nella crociera (x2)"), (19, "Perno cavo fisso Ø6, uguale sui due lati"),
             (7, "Motore BE1806 2700KV, statore su flangia Al"), (22, "Fili nel perno sinistro (tratteggio)")]
     open(f'{OUT}/tav3.svg', 'w').write(sheet("Drum v8 — crociere piane", "Ogni crociera ha 2 denti opposti: bilanciato da fermo e in rotazione.", body, leg3, "Tav. 3/5"))
@@ -196,7 +196,7 @@ def data_sheet(p, res):
             ["Baricentro (x, z)", f"{fmt(res['cg'][0])}, {fmt(res['cg'][2])} mm"], ["Ingombro", " x ".join(f"{v:.0f}" for v in res["ingombro"]) + " mm"]]
     t, y2 = table(735, 36, "D. Prestazioni e dati", ["Dato", "Valore"], perf, [300, 330], ())
     out.append(t)
-    notes = ["Drum a crociere: 2 crociere piane uguali tagliate da lastra, ruotate di 90°, unite da 2 distanziali in Al.",
+    notes = ["Drum a crociere: 2 crociere piane uguali tagliate da lastra, ruotate di 90°, unite da 4 distanziali in Al (uno per razza).",
              "Ogni crociera porta il suo cuscinetto MR106ZZ e 2 denti opposti: ogni coppia si bilancia da sola.",
              "Denti: blocchetti Hardox simmetrici (due facce d'attacco), si infilano di lato su una coda di rondine",
              "che regge la forza centrifuga; una vite M2 assiale, avvitata da fuori, li blocca. Si cambiano a drum montato.",

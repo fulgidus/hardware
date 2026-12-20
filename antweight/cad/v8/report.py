@@ -17,9 +17,9 @@ def props(ws):
 
 NAMES = {"frame": "Telaio: longheroni, bracci a T, nervature", "top": "Pannello superiore", "bottom": "Pannello inferiore",
          "roof": "Paraurti posteriore a tetto", "guards": "2 protezioni ruota (grata esagonale)", "hubs": "2 mozzi ruota",
-         "tyres": "2 pneumatici", "skids": "4 pattini MR63ZZ (modello)", "pscrews": "16 viti M2 dei pannelli",
-         "spiders": "2 crociere del drum", "teeth": "4 denti", "tscrews": "4 viti M2 dei denti", "spacers": "2 distanziali",
-         "sscrews": "2 viti M2 dei distanziali", "stubs": "2 perni cavi Ø6", "flange": "Flangia del motore", "driver": "Trascinatore"}
+         "tyres": "2 pneumatici", "pscrews": "16 viti M2 dei pannelli",
+         "spiders": "2 crociere del drum", "teeth": "4 denti", "tscrews": "4 viti M2 dei denti", "spacers": "4 distanziali",
+         "sscrews": "8 viti M2x6 dei distanziali", "stubs": "2 perni cavi Ø6", "flange": "Flangia del motore", "driver": "Trascinatore"}
 MATN = {"PA12": "nylon PA12", "TPU": "TPU 95A", "Ti": "titanio gr. 5", "Al": "Al 7075", "St": "acciaio"}
 
 def run(p=None):
@@ -40,7 +40,7 @@ def run(p=None):
     Irot += 6.1e-7   # campana + magneti del 1806 (stima: 6,5 g a r medio 9,7 mm)
     bought = [("Motore arma (scheda)", p.motore_g, (DX, 0, DZ)), ("2 motoriduttori N20", p.n20_g, (g.AX, 0, g.AZ)),
               ("Batteria LiPo", p.lipo_g, (9.5, 0, g.AZ)), ("Regolatore arma", p.esc_g, (g.XR-4.5, 0, g.AZ)),
-              ("2 cuscinetti MR106ZZ", p.cusc_g, (DX, 0, DZ)), ("Ricevitore + regolatori", p.rx_g, (g.XR*0.38+4, 0, g.AZ)),
+              ("2 cuscinetti MR106ZZ", p.cusc_g, (DX, 0, DZ)), ("4 pattini MR83ZZ", p.pattini_g, (g.SKX, 0, g.AZ)), ("Ricevitore + regolatori", p.rx_g, (g.XR*0.38+4, 0, g.AZ)),
               ("Interruttore + LED", p.sw_g, (7, 19, g.Z1-5)), ("Fili, connettori, viteria drum", p.fili_g, (g.XR*0.6, 0, g.AZ))]
     tot_b = 0
     for n, m, pos in bought:
