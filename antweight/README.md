@@ -1,6 +1,6 @@
 # Antweight drum (150 g, CRIC 2027)
 
-Bozzetti v1 del robot full combat con drum compatto. Geometria concettuale, non ancora CAD di produzione.
+Bozzetti v2 del robot full combat con drum: motore 1806 dentro il drum in presa diretta, 3 placche simmetriche (2 laterali + 1 doppia centrale), ruote interne, 4 cuscinetti di appoggio sui bracci. Geometria concettuale, non ancora CAD di produzione.
 
 - `sketches/tav1.svg`: assieme, vista frontale, laterale, pianta e isometria (proiezione europea)
 - `sketches/tav2.svg`: disposizione interna, isometria con coperchio sollevato
