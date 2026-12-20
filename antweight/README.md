@@ -14,7 +14,7 @@ Bozzetti v5 del robot full combat con drum (ingombro 78,5 x 80 x 40 mm): telaio 
 
 ## Bozzetto v7 (`sketches/v7/`)
 Ruote Ø60, drum a gabbia in titanio con 4 impattori a coppie opposte, LiPo 4S e motore 1806 circa 3000KV.
-- tav1: assieme, ingombro 107 x 88 x 60 mm
+- tav1: assieme, ingombro 107 x 88 x 60 mm, suolo, appoggi e baricentro nei due orientamenti
 - tav2: disposizione interna
 - tav3: drum a gabbia, viste ed esploso
 - tav4: pesi e prestazioni (circa 157 g, piano per 147 g; 452 km/h, 69 J)

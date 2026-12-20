@@ -34,7 +34,7 @@ body = F.svg()+S.svg()+P.svg()+I.svg()
 body += qlabel(30, 40, "Vista frontale")+qlabel(720, 40, "Vista laterale (da sinistra)")+qlabel(30, 515, "Pianta")+qlabel(720, 515, "Assonometria isometrica")
 cx, cy = S.p((DX, 0, DZ))
 body += f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R_TIP*sc:.1f}" fill="none" stroke="#444" stroke-width="0.6" stroke-dasharray="10,3,2,3"/>'
-body += dim(S, (0, -CW, 0), (LENGTH, -CW, 0), 38, f"{LENGTH:.0f} (inviluppo punte)".replace('.', ','))
+body += dim(S, (0, -CW, 0), (LENGTH, -CW, 0), 95, f"{LENGTH:.0f} (inviluppo punte)".replace('.', ','))
 body += dim(S, (LENGTH, -CW, 0), (LENGTH, -CW, 60), 30, "60", horizontal=False)
 body += dim(F, (0, -CW, 0), (0, CW, 0), 38, f"{2*CW:.0f}")
 body += dim(F, (0, CW, 0), (0, CW, 60), 30, "60", horizontal=False)
@@ -42,12 +42,46 @@ body += dim(F, (0, CW, Z0), (0, CW, Z1), 75, "corpo 40", horizontal=False)
 body += dim(P, (0, -CW, 0), (0, CW, 0), -40, f"{2*CW:.0f}")
 body += dim(P, (0, -CW, 0), (LENGTH, -CW, 0), -40, f"{LENGTH:.0f}", horizontal=False)
 body += dim(P, (LENGTH-4, -21, 0), (LENGTH-4, 21, 0), 30, "drum 42")
-for p, n, dx, dy in [((40, -CW, 30), 1, -60, 120), ((20, 0, Z1+1.2), 2, -80, -70), ((DX+20, 0, DZ+20), 3, 40, -110),
+# ---- suolo, appoggi e baricentro (nei due orientamenti) ----
+MASSES = [(r["chassis"], 38.3), (r["wheels"], 14), (r["n20"], 19), (r["battery"], 22), (r["rx"], 3.5), (r["esc"], 5), (r["switch"], 2), (r["skids"], 2)]
+Mt = Xt = Zt = 0
+for w, m in MASSES:
+    cc = cq.Compound.makeCompound([x.val() for x in L(w)]).Center(); Mt += m; Xt += m*cc.x; Zt += m*cc.z
+for m, x, z in ((44, DX, DZ), (7, 40, 30)): Mt += m; Xt += m*x; Zt += m*z
+CGX, CGZ = Xt/Mt, Zt/Mt
+print("baricentro", round(CGX, 1), round(CGZ, 1))
+def ground(V, a, b, z, txt, dashed=False):
+    (x1, y1), (x2, y2) = V.p(a), V.p(b)
+    o = f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#000" stroke-width="1.4" {"stroke-dasharray=\"8,4\"" if dashed else ""}/>'
+    sgn = 1 if z == 0 else -1
+    for k in range(int((x2-x1)/9)+1):
+        xx = x1+k*9; o += f'<line x1="{xx:.1f}" y1="{y1:.1f}" x2="{xx-6:.1f}" y2="{y1+7*sgn:.1f}" stroke="#000" stroke-width="0.5"/>'
+    o += f'<text x="{x2+6:.1f}" y="{y2+4:.1f}" font-size="10.5" {FONT}>{txt}</text>'
+    return o
+def support(V, P, up=True):
+    x, y = V.p(P); s = 1 if up else -1
+    return f'<path d="M{x:.1f},{y:.1f} L{x-6:.1f},{y+11*s:.1f} L{x+6:.1f},{y+11*s:.1f} Z" fill="#000"/>'
+def cog(V, P):
+    x, y = V.p(P); rr = 7
+    return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rr}" fill="#fff" stroke="#000" stroke-width="1.2"/>'
+            f'<path d="M{x:.1f},{y-rr:.1f} A{rr},{rr} 0 0 1 {x+rr:.1f},{y:.1f} L{x:.1f},{y:.1f} Z" fill="#000"/>'
+            f'<path d="M{x:.1f},{y+rr:.1f} A{rr},{rr} 0 0 1 {x-rr:.1f},{y:.1f} L{x:.1f},{y:.1f} Z" fill="#000"/>')
+body += ground(S, (-8, 0, 0), (LENGTH+8, 0, 0), 0, "suolo")
+body += ground(S, (-8, 0, 60), (LENGTH+8, 0, 60), 60, "suolo da capovolto", dashed=True)
+for xx in (AX, SKX):
+    body += support(S, (xx, -CW, 0), True) + support(S, (xx, -CW, 60), False)
+body += cog(S, (CGX, -CW, CGZ))
+body += dim(S, (AX, -CW, 0), (SKX, -CW, 0), 58, f"{SKX-AX:.0f} fra ruota e pattino".replace('.', ','))
+body += dim(S, (AX, -CW, 60), (CGX, -CW, 60), -22, f"baricentro {CGX-AX:.0f} davanti all'asse ruote")
+body += ground(F, (0, -CW-8, 0), (0, CW+8, 0), 0, "")
+for yy in (-37, -29, 29, 37):
+    body += support(F, (0, yy, 0), True)
+for p, n, dx, dy in [((40, -CW, 30), 1, -60, 120), ((20, 0, Z1+1.2), 2, 90, -45), ((DX+20, 0, DZ+20), 3, 40, -110),
                      ((DX+R_TIP*0.7, -17.5, DZ+R_TIP*0.7), 4, 110, -40), ((AX+10, -37, 60), 5, -40, -80), ((SKX, -29, 3), 13, -60, 90)]:
     body += label(I, p, n, dx, dy)
 legend1 = [(1, "Telaio in nylon PA12 (stampa MJF): corpo + carenature + bracci a T"), (2, "Coperchio"),
            (3, "Drum a gabbia in titanio, Ø56 alle punte, motore dentro"), (4, "4 impattori in acciaio temprato, a coppie opposte"),
-           (5, "Ruote Ø60 dentro le carenature, sporgono 10 mm sopra e sotto"), (13, "Cuscinetti d'appoggio MR63ZZ sulla T dei bracci (x4)")]
+           (5, "Ruote Ø60 dentro le carenature, sporgono 10 mm sopra e sotto"), (13, "Pattini: cuscinetti MR63ZZ sotto l'asse del drum (x4)"), ("▲", "Appoggi a terra: 2 ruote + 2 pattini, anche da capovolto")]
 open(f'{OUT}/tav1.svg', 'w').write(sheet("Antweight drum — bozzetto v7", f"Ingombro {LENGTH:.0f} x {2*CW:.0f} x 60 mm (dima 150 x 150). Proiezione europea.", body, legend1, "Tav. 1/4"))
 print("tav1")
 
@@ -62,7 +96,7 @@ for p, n, dx, dy in [((20, -CW, 15), 1, -90, 120), ((DX+10, 0, DZ+R_TIP-4), 3, 1
 legend2 = [(1, "Telaio"), (3, "Gruppo drum (tav. 3)"), (5, "Ruota Ø60, protetta dalla carenatura"), (6, "Motoriduttore N20 12 V, circa 600 giri/min (x2)"),
            (9, "Batteria LiPo 4S circa 180 mAh, in piedi dietro i motori"), (10, "Ricevitore con regolatori della trazione, in piedi"),
            (11, "Regolatore (ESC) del motore arma, 4S"), (12, "Interruttore / safety link + LED"),
-           (13, "Cuscinetti d'appoggio MR63ZZ (x4)"), (14, "Braccio a T, canale fili nel braccio sinistro")]
+           (13, "Pattini: cuscinetti MR63ZZ sotto l'asse del drum (x4)"), (14, "Braccio a T, canale fili nel braccio sinistro")]
 open(f'{OUT}/tav2.svg', 'w').write(sheet("Antweight drum v7 — interno", "Coperchio rimosso. Ruote fuori dai bracci: il drum non le tocca.", body, legend2, "Tav. 2/4", quad=False))
 print("tav2")
 
