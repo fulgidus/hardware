@@ -99,71 +99,69 @@ def sheet(title, subtitle, body, legend, tav, quad=True):
 
 def qlabel(x,y,t): return f'<text x="{x}" y="{y}" font-size="13" font-style="italic" {FONT}>{t}</text>'
 
-# ---------------- assiemi ----------------
-d=drum_assy()
-drum_items=[d["drum"],d["plates"],d["screws"],d["cap"],d["bearings"],d["shaft"]]
-drum_placed=[ [place(x) for x in it] if isinstance(it,list) else place(it) for it in drum_items]
-robot_inner=[chassis(), wheel(1), wheel(-1), n20(1), n20(-1), weapon_motor(), belt(), battery(), rx(), esc_w(), switch()]+drum_placed
-robot=to_compound(robot_inner+[lid()])
-robot_open=to_compound([x for x in robot_inner if x is not robot_inner[2]]+[lid().translate((0,0,45))])
 
-# ---------- TAV 1: robot, 3 viste + iso ----------
+d=drum_parts()
+drum_items=[d["drum"],d["plates"],d["screws"],d["motor"],d["bearing"],d["shaft"]]
+drum_placed=[[place(x) for x in it] if isinstance(it,list) else place(it) for it in drum_items]
+lugs=arm_lugs()
+skids=[skid(s,t) for s in (1,-1) for t in (False,True)]
+skscr=[skid_screw(s,t) for s in (1,-1) for t in (False,True)]
+inner=[chassis(), lugs, wheel(1), wheel(-1), n20(1), n20(-1), battery(), rx(), esc_w(), switch(), skids]+drum_placed
+robot=to_compound(inner+[lid()])
+robot_open=to_compound(inner+[lid().translate((0,0,45))])
+
+# TAV 1
 sc=3.3
 F=View(robot,*VIEWS["front"],350,250,sc)
 S=View(robot,*VIEWS["side"],1050,250,sc)
 P=View(robot,*VIEWS["plan"],350,740,sc)
-I=View(robot,*iso_dir((1.5,-1.0,0.95)),860,650,sc*0.9,hidden=False)
+I=View(robot,*iso_dir((1.5,-1.0,0.95)),860,665,sc*0.9,hidden=False)
 body=F.svg()+S.svg()+P.svg()+I.svg()
 body+=qlabel(30,40,"Vista frontale")+qlabel(720,40,"Vista laterale (da sinistra)")+qlabel(30,515,"Pianta")+qlabel(720,515,"Assonometria isometrica")
-# quote
-body+=dim(S,(0,-48,0),(107.5,-48,0),40,"≈108")
-body+=dim(F,(0,-48,0),(0,48,0),40,"96")
-body+=dim(S,(107.5,-48,0),(107.5,-48,40),30,"40",horizontal=False)
-body+=dim(S,(88,0,0),(88,0,20),-0.1+0,"",horizontal=False) if False else ""
-body+=dim(P,(0,-48,0),(0,48,0),-45,"96")
-body+=dim(P,(0,-48,0),(107.5,-48,0),-60,"≈108",horizontal=False) if False else ""
-# numeri sull'iso
-body+=label(I,(66,-30,30),1,-30,90)
-body+=label(I,(35,0,36.5),2,-60,-50)
-body+=label(I,(88,-10,33.5),3,40,-70)
-body+=label(I,(94,0,-13.5+20-4),4,90,20)
-body+=label(I,(22,-48,20),5,-80,10)
-legend1=[(1,"Telaio, PA12 MJF o TPU, su ordinazione"),(2,"Coperchio con foro interruttore e LED"),(3,"Drum in titanio, Ø27, L 36"),(4,"Placche d'impatto Hardox/AR500, 3 mm"),(5,"Ruote Ø40 in TPU, sporgono sopra e sotto")]
-open('../sketches/tav1.svg','w').write(sheet("Antweight drum — bozzetto v1","Assieme. Misure in mm, quote indicative. Proiezione europea.",body,legend1,"Tav. 1/3"))
+body+=dim(S,(0,-40,0),(108.5,-40,0),40,"≈109")
+body+=dim(F,(0,-40,0),(0,40,0),40,"80")
+body+=dim(S,(108.5,-40,0),(108.5,-40,40),30,"40",horizontal=False)
+body+=dim(P,(0,-25,0),(0,25,0),-45,"drum 50")
+body+=label(I,(50,-40,25),1,-70,110)
+body+=label(I,(35,-10,36.5),2,-70,-60)
+body+=label(I,(90,-5,34),3,30,-80)
+body+=label(I,(90+1.5,20,20+18),4,80,-30)
+body+=label(I,(24,-30,40),5,-90,-30)
+body+=label(I,(76,-36.5,5.5),13,-40,90)
+legend1=[(1,"Telaio PA12 MJF, su ordinazione"),(2,"Coperchio, finestre per le ruote"),(3,"Drum in titanio Ø28 x 50, motore interno"),(4,"Placche Hardox/AR500: 2 laterali + 1 doppia centrale"),(5,"Ruote Ø40 interne, sporgono sopra e sotto"),(13,"Cuscinetti d'appoggio 685 ceramici (x4)")]
+open('../sketches/tav1.svg','w').write(sheet("Antweight drum — bozzetto v2","Assieme. Misure in mm, quote indicative. Proiezione europea.",body,legend1,"Tav. 1/3"))
 
-# ---------- TAV 2: robot aperto ----------
+# TAV 2
 sc2=5.2
-I2=View(robot_open,*iso_dir((1.3,-1.0,1.5)),600,470,sc2,hidden=False)
+I2=View(robot_open,*iso_dir((1.3,-1.0,1.5)),620,470,sc2,hidden=False)
 body=I2.svg()+qlabel(30,40,"Assonometria isometrica, coperchio sollevato")
-L=[((40,-35,20),1,-90,120),((30,10,81.5),2,-80,-40),((88,-8,33.5),3,90,-50),   ((22,-28,25),6,-150,10),((54,4,31.5),7,60,-120),((75,-17.5,26),8,90,70),((9,-8,26),9,-130,-50),
-   ((23,4,23),10,-60,-150),((37,-22,30),11,-200,45),((8,-22,35),12,-150,-20)]
+L=[((35,-40,20),1,-110,110),((30,10,81.5),2,-80,-40),((90,-8,34),3,150,30),((24,-30,40),5,-120,-40),
+   ((24,-20,25),6,-140,30),((50,12,26),9,60,-170),((11,0,17),10,-150,-60),((51,-6,31),11,-60,-190),((60,-10,35),12,150,-90),
+   ((76,-36.5,5.5),13,-60,110),((90,-25,20),7,-90,150)]
 for P3,n,dx,dy in L: body+=label(I2,P3,n,dx,dy)
-legend2=[(1,"Telaio"),(2,"Coperchio"),(3,"Gruppo drum (tav. 3)"),(6,"Motoriduttore N20 (x2)"),(7,"Motore brushless arma 1806"),(8,"Cinghia O-ring Ø2 su gola del drum"),(9,"LiPo 3S ~180 mAh"),(10,"Ricevitore + ESC trazione (Malenki Nano)"),(11,"ESC brushless arma (AM32)"),(12,"Interruttore / safety link + LED")]
-open('../sketches/tav2.svg','w').write(sheet("Antweight drum — bozzetto v1","Disposizione interna. Ruota sinistra e coperchio rimossi per chiarezza.",body,legend2,"Tav. 2/3",quad=False))
+legend2=[(1,"Telaio"),(2,"Coperchio"),(3,"Gruppo drum (tav. 3)"),(5,"Ruota Ø40 TPU, interna"),(6,"Motoriduttore N20 (x2)"),(7,"Motore 1806 dentro il drum, presa diretta"),(9,"LiPo 3S ~180 mAh"),(10,"Ricevitore + ESC trazione (Malenki Nano)"),(11,"ESC brushless arma (AM32)"),(12,"Interruttore / safety link + LED"),(13,"Cuscinetti d'appoggio 685 ceramici (x4)")]
+open('../sketches/tav2.svg','w').write(sheet("Antweight drum — bozzetto v2","Disposizione interna. Coperchio sollevato.",body,legend2,"Tav. 2/3",quad=False))
 
-# ---------- TAV 3: drum ----------
-sc3=7.0
+# TAV 3
+sc3=6.0
 drum_c=to_compound(drum_items)
-expl=[d["drum"], [p.translate((0,0,0)) for p in d["plates"]], d["cap"].translate((0,22,0)),
-      d["bearings"][0].translate((0,-30,0)), d["bearings"][1].translate((0,30,0)), d["shaft"].translate((0,0,0)).translate((0,0,0))]
-# esploso: placche spostate radialmente
-pl=d["plates"]; sc_=d["screws"]
-expl=[d["drum"], pl[0].translate((0,0,12)), pl[1].translate((0,0,-12)),
-      [s.translate((-14,0,12)) for s in sc_[:2]], [s.translate((14,0,-12)) for s in sc_[2:]],
-      d["cap"].translate((0,26,0)), d["bearings"][1].translate((0,18,0)), d["bearings"][0].translate((0,-14,0)), d["shaft"].translate((0,-38,0))]
+pl=d["plates"]; scr=d["screws"]
+expl=[d["drum"], pl[0].translate((0,0,12)), pl[1].translate((0,0,12)), pl[2].translate((0,0,-12)),
+      scr[0].translate((-14,0,12)), scr[1].translate((-14,0,12)), scr[2].translate((14,0,-12)),
+      d["motor"].translate((0,-34,0)), d["bearing"].translate((0,14,0)), d["shaft"].translate((0,24,0))]
 drum_x=to_compound(expl)
 F3=View(drum_c,*VIEWS["front"],350,250,sc3)
 S3=View(drum_c,*VIEWS["side"],1050,250,sc3)
 P3_=View(drum_c,*VIEWS["plan"],350,740,sc3)
-I3=View(drum_x,*iso_dir((1.0,-1.1,0.8)),830,670,3.9,hidden=False)
+I3=View(drum_x,*iso_dir((1.0,-1.1,0.8)),820,665,3.6,hidden=False)
 body=F3.svg()+S3.svg()+P3_.svg()+I3.svg()
 body+=qlabel(30,40,"Vista frontale")+qlabel(720,40,"Vista laterale")+qlabel(30,515,"Pianta")+qlabel(720,515,"Esploso isometrico")
-body+=dim(F3,(0,-18,13.5),(0,18,13.5),-70,"36")
-body+=dim(S3,(0,0,-13.5),(0,0,13.5),-130,"Ø27",horizontal=False)
-body+=dim(S3,(0,0,-18),(0,0,18),110,"Ø36 punte",horizontal=False)
-body+=dim(F3,(0,-26.5,0),(0,26.5,0),150,"asse Ø5 x 53")
-ls=[((0,-10,13.5),3,-120,0),((1.5,8,12+17.5),4,-80,-30),((-14+0.6,4.5,12+13.2),16,-90,20),((0,26+18,6),15,40,-60),((0,18+13,5),14,70,-20),((0,-38-24,2.5),13,-60,40),((0,-14-15,5.5),14,-50,50)]
+body+=dim(F3,(0,-25,14),(0,25,14),-70,"50")
+body+=dim(S3,(0,0,-14),(0,0,14),-130,"Ø28",horizontal=False)
+body+=dim(S3,(0,0,-18.5),(0,0,18.5),110,"Ø37 punte",horizontal=False)
+body+=dim(F3,(0,-9,0),(0,9,0),150,"18 = 9 + 9")
+ls=[((0,-5,14),3,-130,10),((-1.5,-19.5,12+18.5),4,-60,-40),((-14-2,19.5,12+14.6),16,-120,-10),((0,-34-14,11.5),7,-80,60),((0,14+25,5.5),14,60,-40),((0,24+30,2.5),15,60,20)]
 for P3a,n,dx,dy in ls: body+=label(I3,P3a,n,dx,dy)
-legend3=[(3,"Corpo drum, titanio Gr.5, CNC (~41 g nel bozzetto)"),(4,"Placche d'impatto Hardox/AR500, 3 mm, laser (x2)"),(13,"Asse fisso Ø5 acciaio"),(14,"Cuscinetti 685ZZ 5x11x5 (x2)"),(15,"Tappo, titanio, chiude la cavità"),(16,"Viti M2.5 svasate (x4) in sede con scalino")]
-open('../sketches/tav3.svg','w').write(sheet("Antweight drum — gruppo arma","Misure in mm. Placche in sede: il colpo lo regge lo scalino, non le viti.",body,legend3,"Tav. 3/3"))
+legend3=[(3,"Guscio drum titanio Gr.5, CNC, parete 1,6"),(4,"Placche Hardox/AR500 3 mm: 2 x 9 a 0°, 1 x 18 a 180°"),(7,"Motore 1806: statore al braccio, campana avvitata al drum"),(14,"Cuscinetto 685 nel fondo del drum"),(15,"Perno fisso sul braccio destro"),(16,"Viti M2.5 svasate nella spalla")]
+open('../sketches/tav3.svg','w').write(sheet("Antweight drum v2 — gruppo arma","Placche simmetriche: bilanciamento statico e dinamico. Nessuna cinghia.",body,legend3,"Tav. 3/3"))
 print("ok")
