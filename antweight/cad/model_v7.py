@@ -127,7 +127,7 @@ XB = 45.0                     # fronte del corpo centrale
 XP = 64.0                     # fronte delle carenature ruote
 Z0, Z1 = 10.0, 50.0           # corpo: le ruote sporgono 10 mm sopra e sotto
 T = 1.6
-SKX = 45.0                    # traversa della T con i cuscinetti d'appoggio
+SKX = DX                      # traversa della T sotto l'asse del drum: pattini (cuscinetti MR63ZZ) a terra, sopra e sotto
 def place(w): return w.translate((DX, 0, DZ))
 
 def chassis():

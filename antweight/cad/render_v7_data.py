@@ -93,7 +93,11 @@ notes = ["Bilanciamento verificato sul bozzetto 3D: baricentro della parte rotan
          "prodotti d'inerzia nulli. Ogni coppia di impattori è opposta alla stessa quota, quindi si bilancia da sola.",
          "Gli impattori: faccia d'attacco piatta, smusso sul dorso. La vite M2 12.9 regge circa 2 kN: margine 2,7 sui 750 N.",
          "Cuscinetti MR106ZZ (foro 6, esterno 10, spessore 3 mm): il limite di giri del modello esatto va verificato.",
-         "Il motore 1806 a 3000KV su 4S è una stima di classe: va scelto il modello e verificata la corrente."]
+         "Il motore 1806 a 3000KV su 4S è una stima di classe: va scelto il modello e verificata la corrente.",
+         "Appoggi: 2 ruote + 2 pattini (MR63ZZ) sotto l'asse del drum, 47 mm più avanti; da capovolto gli stessi 4 punti sopra.",
+         "Baricentro 12 mm davanti all'asse ruote e alla sua altezza: i pattini portano circa un quarto del peso.",
+         "Si impenna solo oltre circa 0,4 g di accelerazione; in quel caso appoggia sullo spigolo posteriore del corpo.",
+         "Avvio del drum: la reazione spinge il muso a terra. Frenata del drum: tende ad alzarlo."]
 y0 = y+30
 out.append(f'<text x="730" y="{y0}" font-size="14" font-weight="bold" {F}>Note</text>')
 for i, g in enumerate(notes):
