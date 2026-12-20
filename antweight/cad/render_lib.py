@@ -1,5 +1,5 @@
 import sys, math
-sys.path.insert(0,'/tmp/aw')
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadquery as cq
 from model_v2 import *
 from cadquery.occ_impl.exporters.svg import getPaths
