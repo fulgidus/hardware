@@ -4,7 +4,8 @@ from model_v2 import (box, cyl_y, drum_body, plates, screws, motor, stub_shaft, 
                     PL, R_SH, L, to_compound)
 
 DX, DZ = 60.0, 20.0          # asse drum
-XF = 72.0                    # fronte dei fianchi
+XF = 50.0                    # fronte dei fianchi (finiscono subito dopo le ruote)
+SKX = 42.0                   # cuscinetti d'appoggio arretrati
 CW = 40.0                    # semilarghezza
 RW = 26.0                    # semilarghezza incasso drum (drum L=50 -> |y|<25)
 T = 1.6                      # parete
@@ -21,12 +22,20 @@ def chassis():
     for s in (1,-1):   # finestre ruote nel fondo
         y0,y1 = (WY0-1,WY1+1) if s>0 else (-WY1-1,-WY0+1)
         c = c.cut(box(AX-21,AX+21,y0,y1,4,8))
-    c = c.cut(cyl_y(DX,DZ,2.6,-41,41))                     # sedi statore / perno
     c = c.cut(cyl_y(AX,20,1.6,-41,41))                     # assi ruote
-    # orecchie per i cuscinetti d'appoggio sui fianchi esterni
+    # bracci sottili del drum: lamina 3 mm, portano solo statore/perno e i fili
+    for s in (1,-1):
+        y0,y1 = (25.5,28.5) if s>0 else (-28.5,-25.5)
+        arm = (cq.Workplane("XZ").polyline([(DX-21,7),(DX-21,33),(DX,28),(DX,12)]).close().extrude(-(y1-y0)).translate((0,y0,0))
+               .union(cyl_y(DX,DZ,8,y0,y1)))
+        c = c.union(arm)
+    c = c.cut(cyl_y(DX,DZ,2.6,-41,41))
+    # canale fili nel braccio sinistro (verso lo statore del motore)
+    c = c.cut(cq.Workplane("YZ").center(-27,20).rect(1.6,4).extrude(DX-(DX-21)).translate((DX-21-1,0,0)))
+    # orecchie per i cuscinetti d'appoggio, arretrati sui fianchi esterni
     for s in (1,-1):
         y0,y1 = (CW-T,CW) if s>0 else (-CW,-CW+T)
-        lug = box(60,XF,y0,y1,0.5,39.5).union(cyl_y(66,5.5,6,y0,y1)).union(cyl_y(66,34.5,6,y0,y1))
+        lug = box(SKX-6,SKX+6,y0,y1,0.5,39.5).union(cyl_y(SKX,5.5,6,y0,y1)).union(cyl_y(SKX,34.5,6,y0,y1))
         c = c.union(lug)
     return c
 def lid():
@@ -51,7 +60,7 @@ def switch():   return box(5, 11, -16, -12, 28, 35)
 def skid(s, top):
     y0,y1 = (CW,CW+5) if s>0 else (-CW-5,-CW)
     z = 34.5 if top else 5.5
-    return cyl_y(66,z,5.5,y0,y1).cut(cyl_y(66,z,2.5,y0-1,y1+1))
+    return cyl_y(SKX,z,5.5,y0,y1).cut(cyl_y(SKX,z,2.5,y0-1,y1+1))
 def drum_parts():
     return {"drum":drum_body(),"plates":plates(),"screws":screws(),"motor":motor(),"bearing":bearing_685(),"shaft":stub_shaft()}
 
