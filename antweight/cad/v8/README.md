@@ -5,11 +5,14 @@ cambiandole si rigenerano pesi, prestazioni e le 5 tavole.
 
 ## Installazione (una volta)
 
-    pip install cadquery
+Serve solo [uv](https://docs.astral.sh/uv/). Crea un ambiente isolato in `antweight/.venv` con le versioni fissate in `antweight/uv.lock`; il Python di sistema non viene toccato.
+
+    cd antweight
+    uv sync
 
 ## Uso con l'interfaccia (tipo Customizer)
 
-    python3 customizer.py          # apre http://localhost:8765
+    uv run cad/v8/customizer.py    # dalla cartella antweight; apre http://localhost:8765
 
 - a sinistra ogni misura ha cursore + casella, raggruppate (Ruote, Telaio, Scocca, Drum, Motore, Pezzi comprati, Regolamento)
 - **Salva** scrive `params.json`
@@ -18,8 +21,8 @@ cambiandole si rigenerano pesi, prestazioni e le 5 tavole.
 
 ## Uso da riga di comando
 
-    python3 report.py              # stampa pesi e prestazioni
-    python3 sheets.py out          # scrive out/tav1..5.svg + out/report.json
+    uv run cad/v8/report.py        # stampa pesi e prestazioni
+    uv run cad/v8/sheets.py cad/v8/out   # scrive cad/v8/tav1..5.svg + report.json
 
 ## File
 
