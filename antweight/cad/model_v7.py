@@ -78,13 +78,13 @@ def stub(s=-1):
     return p if s < 0 else p.mirror("XZ")
 
 def stator_flange():
-    """Flangia del motore (alluminio 7075), avvitata in testa al perno sinistro."""
+    """Flangia del motore (alluminio 7075), avvitata in testa al perno sinistro. Statore: 2 viti M3 a 12 mm (Quanum BE1806)."""
     f = cyl_y(0, 0, 9.0, -14.6, -13.2).union(cyl_y(0, 0, 4.2, -16.0, -14.6))
     f = f.cut(cyl_y(0, 0, 1.8, -17, -13)).cut(cyl_y(0, 0, 3.05, -17, -14.6))
-    f = f.cut(cq.Workplane("XZ").pushPoints([(6, 0), (-6, 0)]).circle(1.05).extrude(-2).translate((0, -14.7, 0)))
+    f = f.cut(cq.Workplane("XZ").pushPoints([(6, 0), (-6, 0)]).circle(1.6).extrude(-2).translate((0, -14.7, 0)))
     return f
 
-# motore brushless 1806 (statore fisso alla flangia, campana che gira)
+# motore brushless 1806 (statore fisso alla flangia, campana che gira). Riferimento: Quanum BE1806 2700KV, 3-4S, 21 g
 def motor_fixed():
     base = cyl_y(0, 0, 9.5, -13.2, -11.9).cut(cyl_y(0, 0, 1.8, -14, -11))
     stator = cyl_y(0, 0, 9.0, -11.9, -5.2).cut(cyl_y(0, 0, 3.6, -12.5, -5))

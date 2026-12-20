@@ -20,3 +20,13 @@ Ruote Ø60, drum a gabbia in titanio con 4 impattori a coppie opposte, LiPo 4S e
 - tav4: pesi e prestazioni (circa 157 g, piano per 147 g; 452 km/h, 69 J)
 
 Sorgenti: `cad/model_v7.py`, `cad/render_v7.py`, `cad/render_v7_data.py`.
+
+## Bozzetto v7b (`sketches/v7b/`)
+Telaio a nervature (longheroni a doppia T che diventano i bracci), scocca a 5 pannelli sostituibili, ruote nylon + TPU, motore Quanum BE1806 2700KV.
+- tav1: assieme 109 x 88 x 60, suolo, appoggi, baricentro
+- tav2: interno
+- tav3: drum a gabbia
+- tav4: esploso telaio + scocca
+- tav5: masse da volume x densità (pezzi disegnati) e da scheda (pezzi comprati): 149,1 g; prestazioni
+
+Sorgenti: `cad/model_v7b.py`, `cad/render_v7b.py`, `cad/render_v7b_data.py`.
