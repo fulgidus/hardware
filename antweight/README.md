@@ -38,4 +38,4 @@ Sorgenti: `cad/model_v7b.py`, `cad/render_v7b.py`, `cad/render_v7b_data.py`.
 - 4 denti Hardox simmetrici (due facce d'attacco: il drum lavora anche in retromarcia, regolatore AM32 bidirezionale), in coda di rondine con vite M2 assiale
 - Paraurti posteriore a tetto (sul dorso il robot non resta in equilibrio), grate esagonali al posto delle finestre
 - 148,7 g (71,3 disegnati + 77,4 comprati), margine 0,8 g; 407 km/h alle punte, 61 J (58 utili), spin-up circa 1 s
-- Misure modificabili con `python3 cad/v8/customizer.py` (vedi `cad/v8/README.md`)
+- Misure modificabili con `uv run cad/v8/customizer.py` dalla cartella antweight; ambiente gestito da uv, vedi `cad/v8/README.md`

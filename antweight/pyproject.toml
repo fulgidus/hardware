@@ -1,0 +1,11 @@
+[project]
+name = "antweight-drum"
+version = "0.8.0"
+description = "Antweight drum (150 g, CRIC 2027): modello parametrico, tavole SVG e customizer"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "cadquery>=2.8,<2.9",
+]
+
+[tool.uv]
+package = false
