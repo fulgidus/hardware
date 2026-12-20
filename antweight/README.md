@@ -11,3 +11,12 @@ Bozzetti v5 del robot full combat con drum (ingombro 78,5 x 80 x 40 mm): telaio 
 - `sketches/tav7.svg`: velocità raggiungibili e spessore perforabile (PLA, vetroresina) a 0°, 30°, 45°
 - `cad/model.py`, `cad/render.py`: modello CadQuery e generazione delle tavole (`pip install cadquery`, poi `python cad/render.py` da `cad/`)
 
+
+## Bozzetto v7 (`sketches/v7/`)
+Ruote Ø60, drum a gabbia in titanio con 4 impattori a coppie opposte, LiPo 4S e motore 1806 circa 3000KV.
+- tav1: assieme, ingombro 107 x 88 x 60 mm
+- tav2: disposizione interna
+- tav3: drum a gabbia, viste ed esploso
+- tav4: pesi e prestazioni (circa 157 g, piano per 147 g; 452 km/h, 69 J)
+
+Sorgenti: `cad/model_v7.py`, `cad/render_v7.py`, `cad/render_v7_data.py`.
