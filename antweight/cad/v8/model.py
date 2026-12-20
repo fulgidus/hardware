@@ -27,18 +27,37 @@ def mirror(w, s): return w if s > 0 else w.mirror("XZ")
 def L(x): return x if isinstance(x, list) else [x]
 
 def hexgrid_y(x0, x1, z0, z1, y0, y1, cell, wall):
-    """Grata a nido d'ape: lastra nel rettangolo (x0..x1, z0..z1), spessore y0..y1, con fori esagonali."""
+    """Grata a nido d'ape: lastra continua nel rettangolo (x0..x1, z0..z1), spessore y0..y1,
+    con fori esagonali a punta in alto. Distanza tra lati piatti = cell, parete costante = wall
+    fra fori vicini e almeno wall verso il bordo. Il motivo è centrato nel rettangolo."""
     g = box(x0, x1, y0, y1, z0, z1)
-    pitch = cell + wall; dx = pitch; dz = pitch*math.sqrt(3)/2
-    pts = []; row = 0; z = z0 + wall + cell/2
-    while z < z1 - wall - cell/2 + 1e-6:
-        x = x0 + wall + cell/2 + (pitch/2 if row % 2 else 0)
-        while x < x1 - wall - cell/2 + 1e-6:
-            pts.append((x, z)); x += dx
-        z += dz; row += 1
+    pitch = cell + wall                 # passo tra centri sulla stessa fila (lati piatti verticali)
+    dz = pitch*math.sqrt(3)/2           # passo tra file sfalsate di mezzo passo
+    R = cell/math.sqrt(3)               # raggio ai vertici (vertici in alto e in basso)
+    W, H = x1-x0, z1-z0
+    nrow = int((H - 2*wall - 2*R)//dz) + 1 if H >= 2*wall + 2*R else 0
+    pts = []
+    if nrow:
+        zc0 = z0 + (H - (nrow-1)*dz)/2
+        for r in range(nrow):
+            off = pitch/2 if r % 2 else 0.0
+            # fori interi: centro ad almeno wall + cell/2 dal bordo laterale
+            xs, xe = x0 + wall + cell/2, x1 - wall - cell/2
+            n_full = int((xe - xs)//pitch) + 1 if xe >= xs else 0
+            if n_full == 0: continue
+            # stessa griglia per tutte le file: allineo la fila pari al centro, la dispari sfalsata
+            span_even = (int((xe - xs)//pitch))*pitch
+            xb = x0 + (W - span_even)/2
+            x = xb + off
+            while x <= xe + 1e-6:
+                if x >= xs - 1e-6: pts.append((x, zc0 + r*dz))
+                x += pitch
     if pts:
-        # esagono con due lati orizzontali, distanza tra lati piatti = cell
-        holes = cq.Workplane("XZ").pushPoints(pts).polygon(6, cell*2/math.sqrt(3)).extrude(-(y1-y0+2)).translate((0, y0-1, 0))
+        hexpts = [(R*math.cos(math.radians(90+60*k)), R*math.sin(math.radians(90+60*k))) for k in range(6)]
+        holes = None
+        for (x, z) in pts:
+            h = cq.Workplane("XZ").polyline(hexpts).close().extrude(-(y1-y0+2)).translate((x, y0-1, z))
+            holes = h if holes is None else holes.union(h)
         g = g.cut(holes)
     return g
 
