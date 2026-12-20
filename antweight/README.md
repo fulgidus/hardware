@@ -1,6 +1,6 @@
 # Antweight drum (150 g, CRIC 2027)
 
-Bozzetti v2 del robot full combat con drum: motore 1806 dentro il drum in presa diretta, 3 placche simmetriche (2 laterali + 1 doppia centrale), ruote interne, 4 cuscinetti di appoggio sui bracci. Geometria concettuale, non ancora CAD di produzione.
+Bozzetti v3 del robot full combat con drum: telaio corto e largo con il drum incassato tra i due fianchi, motore 1806 dentro il drum in presa diretta, 3 placche simmetriche (2 laterali + 1 doppia centrale), ruote dentro i fianchi, batteria verticale dietro i motori, elettronica verticale davanti, 4 cuscinetti di appoggio sui fianchi. Il drum è in `cad/model_v2.py`, il telaio in `cad/model.py`.
 
 - `sketches/tav1.svg`: assieme, vista frontale, laterale, pianta e isometria (proiezione europea)
 - `sketches/tav2.svg`: disposizione interna, isometria con coperchio sollevato
