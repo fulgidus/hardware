@@ -31,3 +31,11 @@ Telaio a nervature (longheroni a doppia T che diventano i bracci), scocca a 5 pa
 - tav5: masse da volume x densità (pezzi disegnati) e da scheda (pezzi comprati): 149,1 g; prestazioni
 
 Sorgenti: `cad/model_v7b.py`, `cad/render_v7b.py`, `cad/render_v7b_data.py`.
+
+## Bozzetto v8 (`sketches/v8/`, modello parametrico in `cad/v8/`)
+
+- Drum a 2 crociere piane di titanio da lastra (3 mm), ruotate di 90°, unite da 2 distanziali Al con viti M2 da fuori
+- 4 denti Hardox simmetrici (due facce d'attacco: il drum lavora anche in retromarcia, regolatore AM32 bidirezionale), in coda di rondine con vite M2 assiale
+- Paraurti posteriore a tetto (sul dorso il robot non resta in equilibrio), grate esagonali al posto delle finestre
+- 148,7 g (71,3 disegnati + 77,4 comprati), margine 0,8 g; 407 km/h alle punte, 61 J (58 utili), spin-up circa 1 s
+- Misure modificabili con `python3 cad/v8/customizer.py` (vedi `cad/v8/README.md`)
