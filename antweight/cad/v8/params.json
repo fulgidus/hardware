@@ -20,6 +20,7 @@
  "crociera_t": 3.0,
  "crociera_y": 17.0,
  "crociera_mat": "Ti",
+ "distanz_d": 3.4,
  "braccio_w": 5.5,
  "dente_w": 7.0,
  "dente_a": 5.0,
@@ -37,7 +38,6 @@
  "sw_g": 2.0,
  "fili_g": 4.5,
  "cusc_g": 1.4,
- "limite_g": 149.5,
- "distanz_d": 3.4,
- "pattini_g": 2.68
+ "pattini_g": 2.68,
+ "limite_g": 149.5
 }
