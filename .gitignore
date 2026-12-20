@@ -6,4 +6,5 @@
 .history/
 temp-freerouting.dsn
 
-kit.yml__pycache__/
+kit.yml
+__pycache__/
