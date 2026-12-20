@@ -33,8 +33,9 @@ Sorgenti: `cad/model_v7b.py`, `cad/render_v7b.py`, `cad/render_v7b_data.py`.
 
 ## Bozzetto v8 (`sketches/v8/`, modello parametrico in `cad/v8/`)
 
-- Drum a 2 crociere piane di titanio da lastra (3 mm), ruotate di 90°, unite da 2 distanziali Al con viti M2 da fuori
+- Drum a 2 crociere piane di titanio da lastra (3 mm), ruotate di 90°, unite da 4 distanziali Al filettati (uno per razza) con viti M2x6 da fuori
 - 4 denti Hardox simmetrici (due facce d'attacco: il drum lavora anche in retromarcia, regolatore AM32 bidirezionale), in coda di rondine con vite M2 assiale
+- Pattini: cuscinetti MR83ZZ (Ø8) che sporgono 1,5 mm sotto e 1 mm davanti alla traversa
 - Paraurti posteriore a tetto (sul dorso il robot non resta in equilibrio), grate esagonali al posto delle finestre
-- 148,7 g (71,3 disegnati + 77,4 comprati), margine 0,8 g; 407 km/h alle punte, 61 J (58 utili), spin-up circa 1 s
+- 148,9 g (68,9 disegnati + 80,1 comprati), margine 0,6 g; 407 km/h alle punte, 61 J (58 utili), spin-up circa 1 s
 - Misure modificabili con `uv run cad/v8/customizer.py` dalla cartella antweight; ambiente gestito da uv, vedi `cad/v8/README.md`
